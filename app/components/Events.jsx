@@ -5,11 +5,13 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Check, CalendarPlus, MapPin, Clock, Shirt, ArrowRight } from "lucide-react";
 import { EVENTS, VENUE, MAP_URL, gcalUrl } from "../data";
 import Section, { SectionHead } from "./Section";
+import { useNav } from "./NavContext";
 
 const TABS = [["all", "All"], [22, "Thu · 22 Apr"], [23, "Fri · 23 Apr"]];
 
 export default function Events({ selected, setSelected }) {
   const reduce = useReducedMotion();
+  const { go } = useNav();
   const [day, setDay] = useState("all");
   const list = EVENTS.filter((e) => day === "all" || e.day === day);
   const toggle = (id) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
@@ -27,16 +29,17 @@ export default function Events({ selected, setSelected }) {
         ))}
       </div>
 
-      <div className="grid gap-6" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))" }}>
+      <p className="sm:hidden text-center text-xs text-muted -mt-3 mb-3">Swipe the cards to see every celebration</p>
+      <div data-noswipe className="events-grid no-scrollbar">
         <AnimatePresence mode="popLayout">
           {list.map((ev) => {
             const on = selected.includes(ev.id);
             return (
               <motion.article
                 key={ev.id} layout={!reduce} initial={{ opacity: 0, y: reduce ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                className={`flex flex-col overflow-hidden rounded-3xl bg-field shadow-md transition-shadow ${on ? "ring-2 ring-gold" : "ring-1 ring-line"}`}
+                className={`event-card flex flex-col overflow-hidden rounded-3xl bg-field shadow-md transition-shadow ${on ? "ring-2 ring-gold" : "ring-1 ring-line"}`}
               >
-                <div className="relative h-40 overflow-hidden">
+                <div className="event-img relative h-28 sm:h-32 overflow-hidden">
                   {ev.image ? (
                     <Image src={ev.image} alt="" fill sizes="(max-width: 640px) 100vw, 380px" className="object-cover" />
                   ) : (
@@ -46,7 +49,7 @@ export default function Events({ selected, setSelected }) {
                   <span className="absolute top-3 left-3 rounded-full bg-night px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-gold-light">{ev.dayLabel}</span>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-scriptLux text-4xl text-primary leading-tight">{ev.name}</h3>
                   <p className="mt-3 flex items-center gap-2 text-sm font-bold text-ink"><Clock size={16} className="text-gold-text" aria-hidden /> {ev.time}</p>
                   <p className="mt-1.5 text-xs text-muted leading-relaxed">{VENUE}</p>
@@ -73,14 +76,14 @@ export default function Events({ selected, setSelected }) {
         </AnimatePresence>
       </div>
 
-      <div className="mt-10 mx-auto max-w-3xl rounded-3xl border-2 border-dashed border-gold p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:justify-between text-center sm:text-left soft-gold" aria-live="polite">
+      <div className="mt-6 mx-auto max-w-3xl rounded-3xl border-2 border-dashed border-gold p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:justify-between text-center sm:text-left soft-gold" aria-live="polite">
         <div>
           <p className="eyebrow text-gold-text">Your weekend</p>
           <p className="mt-1 font-serifLux text-xl text-ink">
             {chosen.length} of {EVENTS.length}{chosen.length ? ` · ${chosen.map((e) => e.short).join(", ")}` : " · pick the celebrations you'll join"}
           </p>
         </div>
-        <a href="#rsvp" className="btn btn-primary shrink-0">Continue to RSVP <ArrowRight size={16} aria-hidden /></a>
+        <button type="button" onClick={() => go("rsvp")} className="btn btn-primary shrink-0">Continue to RSVP <ArrowRight size={16} aria-hidden /></button>
       </div>
     </Section>
   );

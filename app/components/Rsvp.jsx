@@ -5,9 +5,11 @@ import confetti from "canvas-confetti";
 import { Check, Minus, Plus, PartyPopper, HeartHandshake, Pencil, MessageSquareHeart, ArrowLeft, ArrowRight, Send } from "lucide-react";
 import { EVENTS, MEALS, confettiColors } from "../data";
 import Section from "./Section";
+import { useNav } from "./NavContext";
 
 export default function Rsvp({ guest, setGuest, selected, setSelected }) {
   const reduce = useReducedMotion();
+  const { go } = useNav();
   const [step, setStep] = useState(1);
   const [attending, setAttending] = useState(true);
   const [guests, setGuests] = useState(2);
@@ -53,7 +55,7 @@ export default function Rsvp({ guest, setGuest, selected, setSelected }) {
 
   return (
     <Section id="rsvp" className="bg-gradient-to-b from-primary to-deeper text-ivory" inner="max-w-2xl">
-      <div className="text-center mb-10">
+      <div className="text-center mb-6">
         <p className="eyebrow text-gold-light">Kindly respond</p>
         <h2 className="h-section mt-3">RSVP in four taps</h2>
         <p className="mt-4 text-ivory/85">Let us know who is coming so we can welcome you warmly in Bodh Gaya.</p>
@@ -90,7 +92,7 @@ export default function Rsvp({ guest, setGuest, selected, setSelected }) {
             )}
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <button type="button" onClick={() => { setDone(false); setStep(1); }} className="btn btn-outline"><Pencil size={16} aria-hidden /> Edit my RSVP</button>
-              <a href="#blessings" className="btn btn-primary"><MessageSquareHeart size={16} aria-hidden /> Leave a blessing</a>
+              <button type="button" onClick={() => go("blessings")} className="btn btn-primary"><MessageSquareHeart size={16} aria-hidden /> Leave a blessing</button>
             </div>
           </div>
         ) : (

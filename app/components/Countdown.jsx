@@ -17,7 +17,7 @@ export default function Countdown() {
   }, []);
 
   return (
-    <Section className="bg-night text-ivory !py-14 sm:!py-16" inner="max-w-xl">
+    <Section className="bg-night text-ivory" inner="max-w-xl">
       <p className="eyebrow text-gold-light text-center">Counting down to forever</p>
       <div className="grid grid-cols-4 gap-2 sm:gap-4 mt-6" role="timer" aria-label="Time until the wedding">
         {[["Days", t.d], ["Hours", t.h], ["Mins", t.m], ["Secs", t.s]].map(([l, v]) => (

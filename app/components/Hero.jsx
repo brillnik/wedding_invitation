@@ -7,6 +7,7 @@ import { CalendarHeart, Share2, ArrowRight } from "lucide-react";
 import coupleIllustrated from "../../public/images/couple-illustrated.jpg";
 import palaceDoors from "../../public/images/palace-doors.jpg";
 import { shareInvite, confettiColors } from "../data";
+import { useNav } from "./NavContext";
 
 const PETALS = Array.from({ length: 22 }, (_, i) => ({
   left: `${(i * 47 + 5) % 100}%`,
@@ -33,7 +34,8 @@ function Door({ side, open, reduce }) {
   );
 }
 
-export default function Hero({ guest, onOpen }) {
+export default function Hero({ guest, onOpen, onReady }) {
+  const { go } = useNav();
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState("closed"); // closed | opening | open
   const [name, setName] = useState(guest);
@@ -49,7 +51,7 @@ export default function Hero({ guest, onOpen }) {
     onOpen(n);
     setPhase("opening");
     confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 }, colors: confettiColors(), disableForReducedMotion: true });
-    setTimeout(() => setPhase("open"), reduce ? 600 : 1400);
+    setTimeout(() => { setPhase("open"); onReady?.(); }, reduce ? 600 : 1400);
   };
 
   const opened = phase !== "closed";
@@ -57,7 +59,7 @@ export default function Hero({ guest, onOpen }) {
   return (
     <section
       id="top"
-      className="relative min-h-[100svh] overflow-clip px-4 pt-14 pb-16 sm:pt-20 text-center"
+      className="relative min-h-full overflow-clip px-4 py-5 text-center flex flex-col justify-center"
       style={{ background: "radial-gradient(ellipse 70% 55% at 50% 38%, var(--hero-glow), var(--ivory) 75%)" }}
     >
       {opened && !reduce && (
@@ -72,13 +74,13 @@ export default function Hero({ guest, onOpen }) {
         <p className="text-[12px] uppercase tracking-[.28em] text-primary font-bold">|| Shri Ganeshaya Namah ||</p>
 
         <div
-          className="mx-auto mt-8 sm:mt-10 w-[86%] sm:w-full max-w-[360px] p-[10px] bg-gold"
+          className="mx-auto mt-4 sm:mt-6 w-[clamp(170px,calc((100svh-600px)*0.75),min(86%,360px))] p-[10px] bg-gold"
           style={{ borderRadius: "999px 999px 6px 6px", boxShadow: "0 25px 50px -12px rgba(0,0,0,.25)" }}
         >
           <Image src={coupleIllustrated} alt="Pallavi and Nikhil, illustrated portrait" priority sizes="360px" className="w-full h-auto block" style={{ borderRadius: "999px 999px 4px 4px" }} />
         </div>
 
-        <h1 className="font-scriptLux text-primary mt-8 sm:mt-10 leading-tight" style={{ fontSize: "clamp(54px, 13vw, 72px)" }}>Pallavi &amp; Nikhil</h1>
+        <h1 className="font-scriptLux text-primary mt-4 sm:mt-6 leading-tight" style={{ fontSize: "clamp(54px, 13vw, 72px)" }}>Pallavi &amp; Nikhil</h1>
         <p className="mt-3 text-[14px] font-semibold text-muted">23 April 2027 · Bodh Gaya, Bihar</p>
 
         <AnimatePresence>
@@ -89,11 +91,11 @@ export default function Hero({ guest, onOpen }) {
           )}
         </AnimatePresence>
 
-        <p className="mt-6 max-w-md mx-auto text-[15px] text-muted leading-relaxed">
+        <p className="mt-4 max-w-md mx-auto text-[15px] text-muted leading-relaxed">
           With the blessings of our families, we invite you to share in our joy and bless the union of Pallavi &amp; Nikhil.
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a href="#events" className="btn btn-primary"><CalendarHeart size={18} aria-hidden /> Plan my weekend <ArrowRight size={16} aria-hidden /></a>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onClick={() => go("events")} className="btn btn-primary"><CalendarHeart size={18} aria-hidden /> Plan my weekend <ArrowRight size={16} aria-hidden /></button>
           <button type="button" onClick={() => shareInvite(guest)} className="btn btn-outline"><Share2 size={18} aria-hidden /> Share invite</button>
         </div>
       </div>

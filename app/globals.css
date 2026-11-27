@@ -147,3 +147,18 @@ input[type=number].field::-webkit-inner-spin-button { -webkit-appearance: none; 
   .diya-flame { animation: none; }
   * { transition-duration: .01ms !important; }
 }
+
+/* Celebrations: swipeable row on phones, grid from 640px */
+.events-grid { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -1rem; padding: .25rem 1rem 1rem; }
+.events-grid .event-card { flex: 0 0 82%; scroll-snap-align: center; }
+@media (min-width: 640px) {
+  .events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; overflow: visible; margin: 0; padding: 0; scroll-snap-type: none; }
+  .events-grid .event-card { flex: none; }
+}
+
+/* Short laptop screens: keep every slide inside the viewport */
+@media (min-width: 640px) and (max-height: 880px) {
+  .section-intro { display: none; }
+  .event-img { height: 5rem; }
+  .event-card h3 { font-size: 2rem; }
+}

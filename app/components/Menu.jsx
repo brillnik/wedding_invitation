@@ -1,39 +1,36 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { MENU } from "../data";
+import ThemeSwitcher from "./ThemeSwitcher";
 
-export default function Menu() {
-  const [active, setActive] = useState("");
+export default function Menu({ activeId, go }) {
+  const ref = useRef(null);
   useEffect(() => {
-    const els = MENU.map((m) => document.getElementById(m.id)).filter(Boolean);
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-40% 0px -55% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+    ref.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [activeId]);
 
   return (
-    <nav aria-label="Sections" className="sticky top-0 z-30 border-b border-line bg-ivory/90 backdrop-blur">
-      <ul className="no-scrollbar flex gap-2 overflow-x-auto px-4 py-2 sm:justify-center">
+    <nav aria-label="Sections" className="absolute top-0 inset-x-0 z-30 h-14 border-b border-line bg-ivory/95 backdrop-blur">
+      <ul ref={ref} className="no-scrollbar h-full flex items-center gap-2 overflow-x-auto px-4 lg:justify-center">
+        <li className="shrink-0"><ThemeSwitcher /></li>
         {MENU.map((m) => {
-          const on = active === m.id;
+          const on = activeId === m.id;
           return (
             <li key={m.id} className="shrink-0">
-              <a
-                href={`#${m.id}`}
+              <button
+                type="button"
+                onClick={() => go(m.id)}
                 aria-current={on ? "true" : undefined}
                 className={`inline-flex items-center min-h-[44px] px-4 rounded-full text-sm font-semibold border transition ${
                   m.highlight
-                    ? "bg-primary text-ivory border-primary"
+                    ? `bg-primary text-ivory border-primary ${on ? "ring-2 ring-gold ring-offset-2 ring-offset-ivory" : ""}`
                     : on
                     ? "bg-blush text-primary border-primary"
                     : "border-line text-muted hover:text-primary hover:border-primary"
                 }`}
               >
                 {m.label}
-              </a>
+              </button>
             </li>
           );
         })}

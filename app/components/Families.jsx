@@ -3,7 +3,7 @@ import Section from "./Section";
 
 export default function Families() {
   return (
-    <Section className="bg-ivory !pb-8" inner="max-w-4xl">
+    <Section className="bg-ivory" inner="max-w-4xl">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
         {FAMILIES.map((f) => (
           <article key={f.title} className="rounded-3xl bg-field border border-line p-7 text-center shadow-sm">

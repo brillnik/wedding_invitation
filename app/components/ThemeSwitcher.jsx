@@ -25,9 +25,9 @@ export default function ThemeSwitcher() {
   };
 
   return (
-    <div className="fixed bottom-4 left-4 z-40">
+    <div>
       {open && (
-        <ul className="mb-3 w-64 rounded-2xl bg-field border border-line p-2 shadow-2xl" aria-label="Colour themes">
+        <ul className="fixed top-16 left-3 z-50 w-64 rounded-2xl bg-field border border-line p-2 shadow-2xl" aria-label="Colour themes">
           {THEMES.map((t) => (
             <li key={t.id}>
               <button type="button" onClick={() => apply(t.id)} aria-pressed={theme === t.id}
@@ -43,7 +43,7 @@ export default function ThemeSwitcher() {
         </ul>
       )}
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Change colour theme"
-        className="h-12 w-12 rounded-full bg-primary text-ivory grid place-items-center shadow-xl hover:scale-105 transition">
+        className="h-11 w-11 rounded-full border border-line text-primary grid place-items-center hover:border-primary transition">
         <Palette size={22} aria-hidden />
       </button>
     </div>
