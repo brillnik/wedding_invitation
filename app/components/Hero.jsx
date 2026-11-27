@@ -101,7 +101,7 @@ export default function Hero({ guest, onOpen, onReady }) {
       </div>
 
       {phase !== "open" && (
-        <div className="absolute inset-0 z-20 overflow-clip bg-night" role="dialog" aria-label="Open the invitation">
+        <div className={`absolute inset-0 z-20 overflow-clip ${opened ? "pointer-events-none" : ""}`} role="dialog" aria-label="Open the invitation">
           <Door side="left" open={opened} reduce={reduce} />
           <Door side="right" open={opened} reduce={reduce} />
           <motion.div
